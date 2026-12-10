@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a personal checklist and outline for a Utah ski day.">
+  <title>Utah Ski Day Planner | Jonathan Newell</title>
+  <style>
+    :root{--ink:#172b38;--muted:#5d717c;--blue:#174c63;--mint:#dcefeb;--line:#dce6e8;--canvas:#f4f7f7;--white:#fff;--gold:#edc985}*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}.shell{max-width:1000px;margin:auto;padding:22px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}.top a,.link{color:var(--blue);font-weight:650;text-decoration:none}.top a:hover,.link:hover{text-decoration:underline}.eyebrow{text-transform:uppercase;font-size:.72rem;letter-spacing:.15em;font-weight:750;color:#54727e}.hero{max-width:750px;margin:0 auto 32px;text-align:center}.hero h1{font-size:clamp(2.5rem,7vw,4.2rem);line-height:1.04;letter-spacing:-.06em;margin:8px 0 15px}.hero p:last-child{color:var(--muted);max-width:640px;margin:0 auto}.app{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}.panel{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:25px;box-shadow:0 7px 22px #1837440b}.panel h2{font-size:1.15rem;margin:0 0 18px}.field{margin:14px 0}.field label{font-size:.88rem;font-weight:700;display:block;margin-bottom:6px}.field select,.field input[type=range]{width:100%}.field select{border:1px solid #c8d6db;background:#fff;border-radius:7px;padding:10px;color:var(--ink);font:inherit}.range-row{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}.actions{display:flex;gap:10px;margin-top:20px}.button{border:0;border-radius:7px;background:var(--blue);color:white;padding:11px 15px;font:700 .9rem system-ui;cursor:pointer}.button:hover{background:#103e52}.button.secondary{background:#e8f0f1;color:var(--blue)}.result{border-radius:12px;background:linear-gradient(140deg,#eef6f5,#f7faf9);padding:19px;margin-bottom:18px}.result h3{font-size:1.35rem;margin:0 0 5px}.result p{color:#49616b;margin:0}.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{background:var(--mint);color:#20534e;border-radius:99px;padding:5px 10px;font-size:.78rem;font-weight:700}.checklist{list-style:none;padding:0;margin:0}.checklist li{padding:9px 0;border-top:1px solid var(--line)}.checklist label{display:flex;align-items:flex-start;gap:10px;cursor:pointer}.checklist input{margin-top:5px;accent-color:var(--blue)}.checklist input:checked+span{text-decoration:line-through;color:#84949a}.check-note{font-size:.8rem;color:var(--muted);margin:10px 0 0}.safety{border-left:4px solid var(--gold);padding:12px 14px;background:#fff9ec;color:#5d5039;border-radius:0 7px 7px 0;font-size:.85rem;margin-top:18px}.footer{text-align:center;margin-top:26px;color:var(--muted);font-size:.83rem}@media(max-width:720px){.app{grid-template-columns:1fr}.top{margin-bottom:32px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav class="top" aria-label="Page navigation"><a href="powder.html">← Powder notes</a><a href="index.html">Professional résumé</a></nav>
+    <header class="hero"><p class="eyebrow">A LITTLE TOOL FOR A BETTER DAY</p><h1>Utah Ski Day Planner</h1><p>Get ready for a day at a Utah resort. Choose a few conditions, build a simple personal outline, and check off the gear you want to bring. Your checklist is saved in this browser.</p></header>
+    <section class="app" aria-label="Ski day planner">
+      <div class="panel">
+        <h2>Set the scene</h2>
+        <div class="field"><label for="snow">Fresh snow</label><select id="snow"><option value="none">No new snow</option><option value="light">A little fresh snow</option><option value="deep">A deep storm day</option></select></div>
+        <div class="field"><label for="visibility">Visibility</label><select id="visibility"><option value="clear">Clear</option><option value="mixed">Changing</option><option value="flat">Flat light</option></select></div>
+        <div class="field"><label for="energy">My energy level <span id="energy-label">— steady</span></label><input id="energy" type="range" min="1" max="5" value="3"><div class="range-row"><span>Easy pace</span><span>Full day</span></div></div>
+        <div class="actions"><button class="button" id="build" type="button">Build my plan</button><button class="button secondary" id="reset" type="button">Reset checklist</button></div>
+        <p class="check-note">Planner only: use resort and avalanche forecasts and make your own terrain decisions.</p>
+      </div>
+      <div class="panel" aria-live="polite">
+        <h2>Today’s outline</h2>
+        <div class="result"><h3 id="plan-title">A steady mountain day</h3><p id="plan-copy">Start with a warm-up, see how the snow feels, and adjust your pace as the day unfolds.</p><div class="pills" id="plan-pills"><span class="pill">Warm up first</span><span class="pill">Take a real break</span></div></div>
+        <h2>Bring along</h2>
+        <ul class="checklist" id="checklist">
+          <li><label><input type="checkbox" data-key="water"><span>Water bottle</span></label></li>
+          <li><label><input type="checkbox" data-key="snack"><span>Snack and lunch plan</span></label></li>
+          <li><label><input type="checkbox" data-key="layers"><span>Warm, adjustable layers</span></label></li>
+          <li><label><input type="checkbox" data-key="goggles"><span>Goggles and a spare lens</span></label></li>
+          <li><label><input type="checkbox" data-key="phone"><span>Charged phone and meeting plan</span></label></li>
+          <li><label><input type="checkbox" data-key="gear"><span>Equipment checked and ready</span></label></li>
+          <li id="storm-item" hidden><label><input type="checkbox" data-key="storm"><span>Storm-ready layers and gloves</span></label></li>
+        </ul>
+        <div class="safety">Quick reminder: share your plan, check current mountain conditions, and keep your group together.</div>
+      </div>
+    </section>
+    <p class="footer"><a class="link" href="powder.html">Back to the mountain notes</a></p>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const checks = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
+    const saved = JSON.parse(localStorage.getItem('mountainPlannerChecks') || '{}');
+    checks.forEach(box => { box.checked = Boolean(saved[box.dataset.key]); box.addEventListener('change', saveChecks); });
+    function saveChecks(){const state={};checks.forEach(box=>state[box.dataset.key]=box.checked);localStorage.setItem('mountainPlannerChecks',JSON.stringify(state));}
+    function updatePlan(){
+      const snow=$('snow').value, visibility=$('visibility').value, energy=Number($('energy').value);
+      const energyWord=['','gentle','easy','steady','strong','full'][energy];
+      $('energy-label').textContent='— '+energyWord;
+      $('storm-item').hidden=snow!=='deep';
+      let title='A steady mountain day', copy='Start with a warm-up, see how the snow feels, and adjust your pace as the day unfolds.', pills=['Warm up first','Take a real break'];
+      if(snow==='deep'){title='A fresh-snow day';copy='Keep your group in sync, check the latest mountain and avalanche information, and give yourself time to adapt.';pills=['Check current reports','Stay with your group'];}
+      if(snow==='light'){title='A little fresh snow';copy='Enjoy the changing surface, take a few warm-up laps, and keep your plan flexible.';pills=['Flexible pace','Check in often'];}
+      if(visibility==='flat'){copy+=' In flat light, stay attentive to visibility and choose options that feel comfortable.';pills.push('Mind the visibility');}
+      else if(visibility==='mixed'){copy+=' Conditions can change, so pause to reassess when the weather shifts.';pills.push('Reassess conditions');}
+      if(energy<=2){title='An easy-pace day';copy='Keep the day relaxed, take breaks early, and call it when you have had enough.';pills=['Shorter sessions','Rest when needed'];}
+      else if(energy>=5){copy+=' You are feeling energized; pace yourself so you can finish the day feeling good.';pills.push('Save energy for later');}
+      $('plan-title').textContent=title;$('plan-copy').textContent=copy;$('plan-pills').innerHTML=pills.map(p=>'<span class="pill">'+p+'</span>').join('');
+    }
+    $('build').addEventListener('click',updatePlan);$('snow').addEventListener('change',updatePlan);$('visibility').addEventListener('change',updatePlan);$('energy').addEventListener('input',updatePlan);
+    $('reset').addEventListener('click',()=>{checks.forEach(box=>box.checked=false);saveChecks();});updatePlan();
+  </script>
+</body>
+</html>
